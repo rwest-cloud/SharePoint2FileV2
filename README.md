@@ -15,6 +15,8 @@ A .NET console application for migrating files from SharePoint Online to Azure B
 
 ## Prerequisites
 
+💡 **TIP: The included `setup-environment.ps1` script can help automate much of this setup process!**
+
 ### Azure AD App Registration
 1. Register an application in Azure AD (Entra ID)
 2. Grant the following **Application permissions**:
@@ -29,15 +31,45 @@ A .NET console application for migrating files from SharePoint Online to Azure B
 4. Ensure the service principal has proper RBAC permissions for blob operations
 
 ### Required Information
-- SharePoint Site ID
-- SharePoint Drive ID (can be discovered using `--findDriveId` option)
-- Azure tenant ID
-- Service principal credentials (client ID and secret)
-- Azure Storage account details (if using blob storage target)
+The setup script will help you gather this information automatically:
+- ✅ **Automated discovery**: SharePoint Site ID and Drive ID (discovered from URL)
+- ✅ **Manual input**: Azure tenant ID and service principal credentials
+- ✅ **Guided setup**: Azure Storage account details (if using blob storage target)
 
-## Configuration
+## Quick Start - Automated Setup
 
-Fill out the `settings.json` file with your environment details:
+🚀 **NEW: Use the automated setup script for easy configuration!**
+
+Run the included PowerShell setup script to automatically configure your environment:
+
+```powershell
+.\setup-environment.ps1
+```
+
+**The setup script will:**
+- ✅ Guide you through secure credential collection
+- ✅ Automatically discover SharePoint sites and drives from a URL
+- ✅ Present available document libraries for selection
+- ✅ Configure target storage (local filesystem or Azure Blob)
+- ✅ Generate a complete `settings.json` configuration file
+- ✅ Validate your Entra ID credentials with Microsoft Graph API
+
+**What you need before running the script:**
+- Entra ID application credentials (Client ID, Client Secret, Tenant ID)
+- SharePoint site URL (e.g., `https://contoso.sharepoint.com/sites/mysite`)
+- Azure Storage details (if using blob storage target)
+
+### 🔒 Security Features
+
+The setup script includes several security features:
+- **Secure input collection**: Client secrets are masked during entry
+- **Credential validation**: Tests authentication with Microsoft Graph API before saving
+- **Security warnings**: Reminds you to delete the settings file after use
+- **Git exclusion**: Warns about keeping credentials out of source control
+
+## Manual Configuration (Alternative)
+
+If you prefer to create the `settings.json` file manually, use this template:
 
 ```json
 {
