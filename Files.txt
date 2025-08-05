@@ -1,0 +1,23 @@
+Folder: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/Bicep
+Folder: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/powershell
+Folder: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/Bicep/.github
+File added: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/Bicep/parameters.json
+Folder: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/Bicep/infra
+Folder: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/Bicep/VTMonitorDemo
+File added: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/Bicep/azure.yaml
+File added: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/Bicep/vlan_latency_config.yaml
+File added: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/Bicep/deployVmInExistingVnet.bicep
+File added: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/Bicep/vlan_latency_tool.py
+Folder: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/powershell/.git
+File added: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/powershell/RegisterStackHCI.ps1
+File added: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/powershell/setwebconfig.ps1
+File added: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/powershell/WindowsStoreNetworkTest.ps1
+File added: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/powershell/youthoughtIcouldntdoit.ps1
+File added: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/powershell/o365.csl
+File added: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/powershell/o365flowanalytics.ps1
+File added: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/powershell/redirect.sln
+Folder: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/powershell/.vscode
+File added: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/powershell/AKSWithKeyVaultIntegration.ps1
+File added: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/powershell/CreateSingleNodeHCI.ps1
+File added: /drives/b!v-GQ4IP1yk2AtBNtgskxOvLIV9_bsFhAvRXXCkK4dfmm9BLKU-TVT5ovPVs41yId/root:/powershell/gethypervwwpn.ps1
+Failure: Who Knows

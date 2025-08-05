@@ -12,10 +12,19 @@ public class AzureBlobDownload
 
     public static async Task<CopyResult> UploadBlob(string fullPath, SharePointObject file, object fileLock, string logFilePath, string token)
     {
-        string requestUri = $"/{config.blobContainer}{fullPath}";
+        string requestUri = fullPath.Replace("//", "/");
         string dateInRfc1123Format = DateTime.UtcNow.ToString("R");
         string blobType = "BlockBlob";
         CopyResult result = new CopyResult();
+        
+        // Log the request details for debugging
+        lock (fileLock)
+        {
+            File.AppendAllText(logFilePath, $"Upload Attempt: {file.name} -> {requestUri}{Environment.NewLine}");
+            File.AppendAllText(logFilePath, $"Full URL: {blobClient.BaseAddress}{requestUri}{Environment.NewLine}");
+            File.AppendAllText(logFilePath, $"Token Length: {token?.Length ?? 0} chars{Environment.NewLine}");
+        }
+        
         try
         {
             HttpRequestMessage checkOnBlob = new HttpRequestMessage(HttpMethod.Head, requestUri);
@@ -45,6 +54,16 @@ public class AzureBlobDownload
                     request.Headers.Add("x-ms-meta-createdate", file.createdDateTime.ToString());
                     request.Headers.Add("x-ms-meta-lastmodifieddatetime", file.lastModifiedDateTime.ToString());
                     HttpResponseMessage blobResponse = await blobClient.SendAsync(request);
+                    if (!blobResponse.IsSuccessStatusCode)
+                    {
+                        string errorContent = await blobResponse.Content.ReadAsStringAsync();
+                        lock (fileLock)
+                        {
+                            File.AppendAllText(logFilePath, $"Upload Blob HTTP Error: {file.name} - Status: {blobResponse.StatusCode} ({(int)blobResponse.StatusCode}){Environment.NewLine}");
+                            File.AppendAllText(logFilePath, $"Error Content: {errorContent}{Environment.NewLine}");
+                        }
+                        throw new HttpRequestException($"HTTP {blobResponse.StatusCode}: {errorContent}");
+                    }
                     blobResponse.EnsureSuccessStatusCode();
                 }
                 result.sourcePath = file.downloadUrl;
@@ -66,14 +85,22 @@ public class AzureBlobDownload
                 }
             }
         }
-        catch
+        catch (Exception ex)
         {
             result.sourcePath = file.downloadUrl;
             result.targetPath = $"{config.blobEndpointUrl}{config.blobContainer}{fullPath}";
             result.result = "FAILED";
             lock (fileLock)
             {
-                File.AppendAllText(logFilePath, $"Upload Blob Failure: {file.name} uploaded to {config.blobEndpointUrl}{config.blobContainer}{fullPath}{Environment.NewLine}");
+                File.AppendAllText(logFilePath, $"Upload Blob Failure: {file.name} - Error: {ex.Message}{Environment.NewLine}");
+                if (ex.InnerException != null)
+                {
+                    File.AppendAllText(logFilePath, $"Inner Exception: {ex.InnerException.Message}{Environment.NewLine}");
+                }
+                if (ex is HttpRequestException httpEx)
+                {
+                    File.AppendAllText(logFilePath, $"HTTP Error Details: {httpEx.Message}{Environment.NewLine}");
+                }
             }
         }
 

@@ -1,0 +1,20 @@
+{
+   "entra": {
+      "client_id": "YOUR_CLIENT_ID",
+      "client_secret": "YOUR_CLIENT_SECRET",
+      "tenantId": "YOUR_TENANT_ID",
+      "tokenBaseAddress": "https://login.microsoftonline.com/YOUR_TENANT_ID/"
+   },
+   "logFileName": "Files.txt",
+   "siteId": "YOUR_SITE_ID",
+   "driveId": "YOUR_DRIVE_ID",
+   "sharePointBaseFolder": "",
+   "targetType": "AzureBlob",
+   "targetBase": "demo",
+   "blobEndpointUrl": "https://YOUR_STORAGE_ACCOUNT.blob.core.windows.net",
+   "blobContainer": "YOUR_CONTAINER_NAME",
+   "blobBaseAddress": "https://storage.azure.com/",
+   "downloadFiles": true,
+   "recursive": true,
+   "foldersOnly": false
+}

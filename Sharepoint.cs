@@ -81,7 +81,17 @@ public class SharePoint
             Console.WriteLine("Failed to get token");
             return new List<SharePointObject>();
         }
-        string path = "/v1.0/sites/" + sharePointConfig.siteId + "/drives/" + sharePointConfig.driveId + "/root:" + sharePointConfig.sharePointBaseFolder + ":/children";
+        string path;
+        if (string.IsNullOrEmpty(sharePointConfig.sharePointBaseFolder))
+        {
+            path = "/v1.0/sites/" + sharePointConfig.siteId + "/drives/" + sharePointConfig.driveId + "/root/children";
+        }
+        else
+        {
+            // Remove leading slash if present for proper API path construction
+            string folderPath = sharePointConfig.sharePointBaseFolder.TrimStart('/');
+            path = "/v1.0/sites/" + sharePointConfig.siteId + "/drives/" + sharePointConfig.driveId + "/root:/" + folderPath + ":/children";
+        }
         HttpRequestMessage sharepointMessage = new HttpRequestMessage(HttpMethod.Get, path);
         sharepointMessage.Headers.Add("Authorization", "Bearer " + token.access_token);
         sharepointMessage.Headers.Add("ContentType", "application/json");
